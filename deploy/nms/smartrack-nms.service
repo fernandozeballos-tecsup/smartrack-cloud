@@ -1,0 +1,26 @@
+[Unit]
+Description=SmartRack Network Manager
+After=network-online.target mariadb.service
+Wants=network-online.target
+Requires=mariadb.service
+
+[Service]
+Type=simple
+User=smartrack-nms
+Group=www-data
+WorkingDirectory=/opt/smartrack-cloud
+EnvironmentFile=/etc/smartrack/nms.env
+
+RuntimeDirectory=smartrack-nms
+RuntimeDirectoryMode=0750
+
+ExecStart=/opt/smartrack-nms-venv/bin/uvicorn network_manager.main:app --uds /run/smartrack-nms/uvicorn.sock
+
+Restart=on-failure
+RestartSec=5
+NoNewPrivileges=true
+PrivateTmp=true
+UMask=0007
+
+[Install]
+WantedBy=multi-user.target

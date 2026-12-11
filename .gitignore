@@ -1,0 +1,25 @@
+.env
+.env.*
+!.env.example
+config.env
+nms.env
+.venv/
+__pycache__/
+*.pyc
+*.db
+*.db-*
+*.pem
+*.key
+*.p12
+*.pfx
+*.htpasswd
+*passwd
+wg0.conf
+*.log
+*.bak
+backups/
+
+# Secretos de despliegue
+nms-bootstrap.env
+*.sql.gz
+*.dump

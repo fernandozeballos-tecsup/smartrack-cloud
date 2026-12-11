@@ -307,6 +307,8 @@ DROP DATABASE IF EXISTS test;
 FLUSH PRIVILEGES;
 FIN_SQL
 mariadb --default-character-set=utf8mb4 < "$DIR_REPO/basedatos/smartrack.sql"
+
+
 # Usuarios: nodered (solo lo que necesita) + cada administrador como superusuario de la BD
 {
   echo "CREATE USER IF NOT EXISTS 'nodered'@'localhost' IDENTIFIED BY '$BD_NODERED_CLAVE';"
@@ -316,7 +318,7 @@ mariadb --default-character-set=utf8mb4 < "$DIR_REPO/basedatos/smartrack.sql"
     for u in "${LISTA_USUARIOS[@]}"; do
       echo "CREATE USER IF NOT EXISTS '$u'@'localhost' IDENTIFIED BY '$CLAVE_USUARIOS_SO';"
       echo "ALTER USER '$u'@'localhost' IDENTIFIED BY '$CLAVE_USUARIOS_SO';"
-      echo "GRANT ALL PRIVILEGES ON *.* TO '$u'@'localhost' WITH GRANT OPTION;"
+      echo "GRANT SELECT ON smartrack.* TO '$u'@'localhost';"
     done
   fi
   echo "FLUSH PRIVILEGES;"
@@ -564,18 +566,12 @@ server {
     }
 
     # phpMyAdmin (base de datos). Doble protección: login de nginx + login de MariaDB
-    location = /phpmyadmin { return 301 /phpmyadmin/; }
+    location = /phpmyadmin {
+        return 404;
+    }
+
     location ^~ /phpmyadmin/ {
-        auth_basic "SmartRack - Acceso";
-        auth_basic_user_file /etc/nginx/lista_passwd;
-        alias /usr/share/phpmyadmin/;
-        index index.php;
-        location ~ ^/phpmyadmin/(setup|libraries|templates|vendor|sql)/ { deny all; }
-        location ~ \.php\$ {
-            include fastcgi_params;
-            fastcgi_param SCRIPT_FILENAME \$request_filename;
-            fastcgi_pass unix:$PHP_SOCKET;
-        }
+        return 404;
     }
 
     # MQTT sobre WebSocket (MQTT Explorer, MQTTX web, apps móviles)
@@ -682,3 +678,6 @@ ${VERDE}${NEGRITA}==============================================================
   Configuración guardada en $CONF_SISTEMA (solo root)
 =====================================================================
 EOF
+
+# Instalacion del SmartRack Network Manager
+bash "$DIR_REPO/instalar_nms.sh"

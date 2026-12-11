@@ -38,14 +38,14 @@ Metadata:
 Parameters:
   RepoGit:
     Type: String
-    Default: 'https://github.com/TU_USUARIO/smartrack-cloud.git'
+    Default: 'https://github.com/fernandozeballos-tecsup/smartrack-cloud.git'
     AllowedPattern: '^$|^https://\S+$'
     Description: >-
       Repositorio PUBLICO con esta carpeta (sin config.env). Vacio = solo crea la red y la VM;
       luego copias la carpeta por SSH y ejecutas el instalador a mano.
   RamaGit:
     Type: String
-    Default: main
+    Default: network-manager
     AllowedPattern: '^[A-Za-z0-9._/-]+$'
   Dominio:
     Type: String
